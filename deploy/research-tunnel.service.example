@@ -1,0 +1,21 @@
+# Example only. Create a dedicated unprivileged account and replace paths/profile.
+# Install the official tunnel-client and configure the profile per its docs.
+[Unit]
+Description=Private research evidence MCP tunnel
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=research
+WorkingDirectory=/opt/research-os
+Environment=HOME=/home/research
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+LoadCredentialEncrypted=control-plane-api-key:/etc/credstore.encrypted/research-tunnel.cred
+ExecStart=/usr/local/bin/tunnel-client run --profile research-evidence
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

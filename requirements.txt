@@ -1,0 +1,2 @@
+# CPU reproduction also works with a compatible CPU-only PyTorch build.
+torch==2.10.0

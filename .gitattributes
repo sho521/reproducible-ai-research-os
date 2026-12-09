@@ -1,0 +1,3 @@
+# Preserve exact fixture bytes so cross-platform checkouts do not change hashes.
+experiments/original_experiment.py -text
+benchmarks/checkpoint-step30.json -text

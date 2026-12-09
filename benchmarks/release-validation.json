@@ -1,0 +1,40 @@
+{
+  "release": "0.1.0",
+  "validation_date": "2026-12-09",
+  "scope": "public source, CPU, offline synthetic acceptance tests; not cloud integration re-attestation",
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "device": "CPU",
+    "cuda_available": false
+  },
+  "command": "python -m unittest discover -s tests -v",
+  "status": "PASS",
+  "test_count": 12,
+  "passed": 12,
+  "failed": 0,
+  "wall_seconds": 8.036,
+  "tests": [
+    "test_checkpoint_reader_bounds_and_integrity",
+    "test_historical_checkpoint_recovery_on_cpu",
+    "test_historical_source_and_checkpoint_hashes",
+    "test_invalid_step_rejected",
+    "test_modified_bytes_rejected",
+    "test_modified_config_rejected_even_with_recomputed_hash",
+    "test_no_overwrite",
+    "test_observed_record_is_consistent",
+    "test_optimized_python_refused",
+    "test_separate_process_checkpoint_restore",
+    "test_shape_and_nonfinite_state_rejected",
+    "test_wrong_source_or_data_rejected"
+  ],
+  "historical_source_sha256": "a8bb72d40b98c192f3145b49f8e699fe5c1de0a7c9c5a436feab94761afff4e9",
+  "historical_checkpoint_sha256": "b644d5a627b38cf26e24857cb5848b5543f6f8e15820f5fa52242ada2421eeb7",
+  "not_tested": [
+    "live optional FastMCP server",
+    "public deployment template",
+    "new GPU allocation",
+    "large or long-running workloads",
+    "GitHub Actions"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "release": "0.1.0",
+  "status": "PASS",
+  "files_scanned": 19,
+  "credential_identifier_pattern_matches": 0,
+  "broken_local_markdown_links": 0,
+  "syntax_check": "PASS",
+  "historical_artifact_hashes": "MATCH",
+  "local_cpu_tests": "12/12",
+  "scope": "Static pattern scan and local link/fixture checks only; not a full security audit."
+}

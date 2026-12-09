@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "device": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "origin_device": "CPU",
+  "restored_step": 30,
+  "final_step": 60,
+  "final_state": {
+    "next_step": 60,
+    "theta": [
+      2.0022900708191678,
+      0.5029588313978982
+    ],
+    "velocity": [
+      -0.006799743651829911,
+      -0.029658523371869146
+    ]
+  },
+  "checkpoint_sha256": "b644d5a627b38cf26e24857cb5848b5543f6f8e15820f5fa52242ada2421eeb7",
+  "source_sha256": "a8bb72d40b98c192f3145b49f8e699fe5c1de0a7c9c5a436feab94761afff4e9",
+  "data_sha256": "b25f6ad576e0e8c27a9308a86963dfff90a8a6e66bf602b57a9b1f617ce7cf04",
+  "resumed_mse": 0.0009402996776676533,
+  "cpu_reference_mse": 0.0009402996776676532,
+  "same_device_reference_mse": 0.0009402996776676533,
+  "max_cpu_state_delta": 8.673617379884035e-19,
+  "max_same_device_state_delta": 0.0,
+  "checks": {
+    "step_60": true,
+    "restored_step_30": true,
+    "cpu_reference": true,
+    "same_device_reference": true,
+    "mse_agreement": true,
+    "holdout_mse": true,
+    "tampered_hash": true,
+    "wrong_config": true,
+    "wrong_step": true
+  },
+  "seconds": 6.7949
+}

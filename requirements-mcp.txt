@@ -1,0 +1,2 @@
+# Optional read-only evidence demo; not installed by the CPU test suite.
+mcp>=1.26,<2
