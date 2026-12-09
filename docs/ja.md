@@ -2,6 +2,10 @@
 
 目的は、複数AIに回答を出させることではなく、仮説を立て、別の計算環境でも実験を復元し、採否を証拠で決めること。AI推論とCPU/GPU計算を分離する。
 
+## AIに任せてセットアップ
+
+GitHub URLと[AI_SETUP.md](../AI_SETUP.md)を実行環境へアクセス可能なAIに渡し、実際に導入・検収まで依頼する。AIの作業入口は[AGENTS.md](../AGENTS.md)。CPU版とローカルMCPは `python3 scripts/setup.py --plan --with-evidence-mcp` → `python3 scripts/setup.py --execute --with-evidence-mcp`。本人の認証・追加費用・権限変更は勝手に行わない。クラウド接続の実測結果はローカルテストと区別する。
+
 ## 最小再現
 
 [英語README](../README.md) のCPU用手順で合成データの実験を再現できる。PyTorchが必要。初回30更新の重み・バイアス・モメンタム・次の更新位置・設定・コード/データハッシュを保存し、別プロセスで残り30更新を実行する。一括学習との一致を検査する。チェックポイントの改変、設定変更、再開位置の不一致は拒否する。

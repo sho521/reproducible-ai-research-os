@@ -6,6 +6,19 @@
 
 A research assistant can generate an excellent hypothesis and still lose an entire experiment when a GPU runtime disappears. This project separates reasoning from numerical execution, preserves exact experiment state outside disposable compute, and treats a successful AI review as a review—not empirical proof.
 
+## Install with your AI agent
+
+**Send the repository URL and [AI_SETUP.md](AI_SETUP.md) to an AI agent with terminal access.** The agent can execute the local setup, verify checkpoints and the MCP call, then guide or carry out the authorized cloud stages. [AGENTS.md](AGENTS.md) is the agent entry point. No cloud account is needed for the local demo.
+
+```sh
+git clone https://github.com/sho521/reproducible-ai-research-os.git
+cd reproducible-ai-research-os
+python3 scripts/setup.py --plan --with-evidence-mcp
+python3 scripts/setup.py --execute --with-evidence-mcp
+```
+
+The script creates an isolated virtual environment, verifies the SHA-256 manifest, runs the CPU suite, performs checkpoint recovery and tests the optional local evidence MCP. Each execution writes a new ignored `runs/setup-*/setup-report.json` and private logs. Use `--use-current-python` only with a compatible preinstalled environment; it skips dependency installation. Fresh-install targets: CPython 3.11–3.13, Linux x86_64/aarch64 or macOS 14+ ARM64. See the setup guide for actual acceptance gates, supported cloud interfaces and authorization requirements. This is not a one-click installer for the author's private cloud connector. A chat-only AI cannot perform installation without tools.
+
 ## Architecture
 
 ```mermaid
@@ -46,7 +59,8 @@ Python 3.10+ on a POSIX-like system. Install a compatible CPU PyTorch wheel usin
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+## Linux CPU (macOS ARM64: omit --index-url; use the official platform instructions)
+python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
 python -m unittest discover -s tests -v
 mkdir -p runs
 python run.py initial --device cpu --out-dir runs/first

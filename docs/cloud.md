@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-09. This runbook describes supported interfaces, not a packaged hosted service. Exact provider availability, permissions, models, quotas, prices and commands may change. Verify with the linked official documentation before provisioning. The earlier private implementation used an always-on VM and official Colab MCP; this public package does not include its private deployment configuration or provider-account bridge.
 
+For an execution-capable AI, use [AI_SETUP.md](../AI_SETUP.md) as the step-by-step acceptance workflow. Run the local setup and report first; cloud stages are explicitly scoped and authorized separately. Do not count a local MCP demo as a verified tunnel or Antigravity integration.
+
 ## A. Separate reasoning and execution
 
 1. Predefine the question, data permissions, fixed split/seed, comparison baseline, resource ceiling, failure modes and end condition. Review proposed code before running it.

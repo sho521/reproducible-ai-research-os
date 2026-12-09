@@ -9,3 +9,5 @@ This repository contains original demonstration code and synthetic data only. It
 - `run.py` rejects optimized Python because the unchanged historical experiment uses assertions. Its atomic publish uses same-filesystem links on a POSIX-like system; do not assume network storage has equivalent semantics. Upload complete files to durable storage and verify readback separately.
 - Keep compute bounded. Confirm the runtime belongs to the experiment before deletion. A timeout does not prove an operation failed; inspect its receipt before retrying. Stop if authentication, permissions, capacity, or cost is uncertain.
 - For security issues, do not post credentials or private logs in public issues. Provide a minimal synthetic reproduction.
+
+The local setup script only creates a new ignored run directory and its isolated environment; it does not provision cloud resources or authorize accounts. Inspect the script and trusted commit before executing. The manifest provides integrity, not authenticity. The optional reuse mode does not attest a clean install. See [AI_SETUP.md](AI_SETUP.md) for explicit scope and acceptance gates.

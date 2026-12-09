@@ -1,3 +1,4 @@
-# Preserve exact fixture bytes so cross-platform checkouts do not change hashes.
+# Preserve manifest bytes on all checkouts.
+* text eol=lf
 experiments/original_experiment.py -text
 benchmarks/checkpoint-step30.json -text
